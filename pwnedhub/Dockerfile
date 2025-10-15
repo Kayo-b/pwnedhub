@@ -1,20 +1,18 @@
-FROM python:3.10-alpine
+FROM python:3.10-slim
 
-ENV BUILD_DEPS="build-base gcc libc-dev libxslt-dev mariadb-dev"
-ENV RUNTIME_DEPS="libxslt mariadb-connector-c-dev"
-
+ENV BUILD_DEPS="gcc libffi-dev libmariadb-dev pkg-config"
+ENV RUNTIME_DEPS="firefox-esr"
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 RUN mkdir -p /src
-
 WORKDIR /src
-
 ADD ./REQUIREMENTS.txt /src/REQUIREMENTS.txt
 
-RUN apk update &&\
-    apk add --no-cache $BUILD_DEPS $RUNTIME_DEPS &&\
-    pip install --no-cache-dir --upgrade pip &&\
-    pip install --no-cache-dir -r REQUIREMENTS.txt &&\
-    apk del $BUILD_DEPS &&\
-    rm -rf /var/cache/apk/*
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends $BUILD_DEPS $RUNTIME_DEPS && \
+    pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r REQUIREMENTS.txt && \
+    apt-get purge -y $BUILD_DEPS && \
+    apt-get autoremove -y && \
+    rm -rf /var/lib/apt/lists/*

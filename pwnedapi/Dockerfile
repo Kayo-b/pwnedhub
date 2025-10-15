@@ -1,6 +1,6 @@
 FROM python:3.10-alpine
 
-ENV BUILD_DEPS="build-base gcc libc-dev libxslt-dev mariadb-dev"
+ENV BUILD_DEPS="build-base gcc libc-dev libffi-dev libxslt-dev mariadb-dev"
 ENV RUNTIME_DEPS="libxslt mariadb-connector-c-dev"
 
 ENV PYTHONDONTWRITEBYTECODE=1
